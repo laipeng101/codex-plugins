@@ -1,0 +1,4 @@
+interface:
+  display_name: "Conventional Commit 生成助手"
+  short_description: "根据 Git diff 生成中文规范提交"
+  default_prompt: "使用 $conventional-commit，根据我提供的 Git diff 生成一条准确、简洁、中文自然易懂的 Conventional Commit 提交信息，保留必要技术术语，避免自造词和生硬直译；若没有有效 diff，请明确指出输入不足，不要伪造提交。"

@@ -1,0 +1,20 @@
+{
+  "name": "laipeng101",
+  "interface": {
+    "displayName": "Lai Peng · Codex Plugins"
+  },
+  "plugins": [
+    {
+      "name": "conventional-commit-cn",
+      "source": {
+        "source": "local",
+        "path": "./plugins/conventional-commit-cn"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

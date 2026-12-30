@@ -1,0 +1,59 @@
+name: 验证市场与插件
+
+on:
+  push:
+    branches: [main]
+    tags: ['*-v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: 安装 Codex CLI
+        run: |
+          npm install --prefix "$RUNNER_TEMP/cli" --no-audit --no-fund @openai/codex@0.180.0
+          echo "$RUNNER_TEMP/cli/node_modules/.bin" >> "$GITHUB_PATH"
+      - name: 核对清单、安装状态和可用技能
+        run: |
+          codex --version
+          if [[ $GITHUB_REF_TYPE == tag ]]; then
+            python3 scripts/validate.py "$GITHUB_REF_NAME"
+          else
+            python3 scripts/validate.py
+          fi
+
+  release:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: 按标签打包单个插件
+        run: |
+          plugin="${GITHUB_REF_NAME%-v*}"
+          version="${GITHUB_REF_NAME##*-v}"
+          zip="$plugin-$version.zip"
+          git archive --format=zip -o "$zip" "HEAD:plugins/$plugin"
+          unzip -t "$zip"
+          sha256sum "$zip" > "$zip.sha256"
+          echo "ASSET=$zip" >> "$GITHUB_ENV"
+      - name: 发布插件 ZIP 和校验值
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "$ASSET" "$ASSET.sha256" \
+            --verify-tag --title "$GITHUB_REF_NAME" --notes-from-tag

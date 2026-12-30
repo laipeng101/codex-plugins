@@ -1,0 +1,32 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "conventional-commit-cn",
+  "version": "1.1.4",
+  "license": "MIT",
+  "repository": "https://github.com/laipeng101/codex-plugins",
+  "description": "Generate concise, evidence-grounded Conventional Commit messages in Chinese from supplied Git diffs or authorized read-only repository changes.",
+  "author": {
+    "name": "Lai Peng"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Conventional Commit 生成助手",
+        "shortDescription": "根据 Git diff 生成规范提交信息",
+        "longDescription": "根据真实 Git 差异生成简洁、准确的中文 Conventional Commit 信息；区分 feat、fix、refactor 和破坏性变更，避免臆测测试结果或伪造提交。支持粘贴和文件形式的 diff。",
+        "developerName": "Lai Peng",
+        "category": "Productivity",
+        "capabilities": [
+          "Interactive"
+        ],
+        "defaultPrompt": [
+          "根据下面的 Git diff 生成一条 Conventional Commit 提交信息。",
+          "分析这份暂存区 diff，输出准确、简洁的中文 commit message。",
+          "检查这组改动是否构成 Breaking Change，并生成提交信息。"
+        ],
+        "logo": "./assets/git-commit.png",
+        "composerIcon": "./assets/git-commit.png"
+      }
+    }
+  }
+}

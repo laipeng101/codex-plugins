@@ -1,0 +1,29 @@
+{
+  "interface": {
+    "displayName": "Conventional Commit \u751f\u6210\u52a9\u624b",
+    "shortDescription": "\u6839\u636e Git diff \u751f\u6210\u89c4\u8303\u63d0\u4ea4\u4fe1\u606f",
+    "longDescription": "\u6839\u636e\u771f\u5b9e Git \u5dee\u5f02\u751f\u6210\u7b80\u6d01\u3001\u51c6\u786e\u7684\u4e2d\u6587 Conventional Commit \u4fe1\u606f\uff1b\u533a\u5206 feat\u3001fix\u3001refactor \u548c\u7834\u574f\u6027\u53d8\u66f4\uff0c\u907f\u514d\u81c6\u6d4b\u6d4b\u8bd5\u7ed3\u679c\u6216\u4f2a\u9020\u63d0\u4ea4\u3002\u652f\u6301\u7c98\u8d34\u548c\u6587\u4ef6\u5f62\u5f0f\u7684 diff\u3002",
+    "developerName": "Lai Peng",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive"
+    ],
+    "defaultPrompt": [
+      "\u6839\u636e\u4e0b\u9762\u7684 Git diff \u751f\u6210\u4e00\u6761 Conventional Commit \u63d0\u4ea4\u4fe1\u606f\u3002",
+      "\u5206\u6790\u8fd9\u4efd\u6682\u5b58\u533a diff\uff0c\u8f93\u51fa\u51c6\u786e\u3001\u7b80\u6d01\u7684\u4e2d\u6587 commit message\u3002",
+      "\u68c0\u67e5\u8fd9\u7ec4\u6539\u52a8\u662f\u5426\u6784\u6210 Breaking Change\uff0c\u5e76\u751f\u6210\u63d0\u4ea4\u4fe1\u606f\u3002"
+    ],
+    "logo": "./assets/git-commit.png",
+    "composerIcon": "./assets/git-commit.png"
+  },
+  "name": "conventional-commit-cn",
+  "version": "1.1.4",
+  "license": "MIT",
+  "repository": "https://github.com/laipeng101/codex-plugins",
+  "description": "Generate concise, evidence-grounded Conventional Commit messages in Chinese from supplied Git diffs or authorized read-only repository changes.",
+  "author": {
+    "name": "Lai Peng"
+  },
+  "keywords": [],
+  "skills": "./skills"
+}
